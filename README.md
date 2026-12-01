@@ -15,36 +15,36 @@ Sebelum mengambil kode proyek, instal 3 aplikasi gratis berikut di Windows dan s
    Unduh di https://nodejs.org → pilih tombol **LTS** → instal dengan klik **Next** terus sampai selesai.
 2. **Git for Windows**  
    Unduh di https://git-scm.com/download/win → pilih **64-bit Git for Windows Setup** → instal dengan klik **Next** terus sampai selesai.
-3. **Google Antigravity (IDE + Asisten AI)**  
-   Unduh di https://antigravity.google → instal aplikasi desktop untuk Windows → buka dan login menggunakan akun Google (Gmail).
+3. **Google Antigravity (Aplikasi Chat AI — Tidak Perlu Pakai IDE)**  
+   Unduh di https://antigravity.google → pilih unduh **Antigravity** versi Windows (tampilan aplikasi chat seperti ChatGPT/Gemini yang bisa langsung mengedit file dan menjalankan perintah). Instal lalu buka dan login menggunakan akun Google (Gmail).  
+   *(Catatan: Tidak perlu klik tombol `Open IDE` di pojok kanan atas—cukup pakai tampilan chat utamanya saja.)*
 4. **Akun GitHub**  
    Daftar gratis di https://github.com/signup (ingat username dan email yang dipakai).
 5. **Akun Vercel**  
    Daftar gratis di https://vercel.com/signup → pilih **Continue with GitHub** agar akun Vercel langsung tersambung ke GitHub.
 
-> **Penting:** Setelah menginstal Node.js dan Git, tutup lalu buka ulang **Antigravity** agar terminal di dalamnya mengenali perintah `node`, `npm`, dan `git`.
+> **Penting:** Setelah menginstal Node.js dan Git, tutup lalu buka ulang aplikasi **Antigravity** agar mengenali perintah `node`, `npm`, dan `git`.
 
 ---
 
 ## 2. Minta Akses & Ambil Kode dari Repository Faiz (*Clone*)
 
-Karena repository kode `hasil-asas-pkwu` bersifat **Private** (untuk menjaga kerahasiaan data nilai siswa), lakukan langkah akses berikut sebelum menjalankan `git clone`:
+Karena repository kode `hasil-asas-pkwu` bersifat **Private** (untuk menjaga kerahasiaan data nilai siswa), lakukan langkah akses berikut sebelum `git clone`:
 
 1. **Kirim username GitHub Ayah ke Faiz** lewat WhatsApp agar Faiz bisa mengundang Ayah sebagai *Collaborator*.
 2. Setelah Faiz mengirim undangan, buka email atau https://github.com/notifications lalu klik **Accept invitation**.
 3. Setelah undangan diterima, buka aplikasi **Antigravity**.
-4. Buka terminal di Antigravity (menu **Terminal → New Terminal**).
-5. Jalankan perintah berikut (ganti `portal-nilai-kelas-12` sesuai nama folder yang diinginkan):
+4. Di tampilan chat Antigravity, klik **+ New Conversation**, lalu ketik perintah ini langsung di kotak chat (**tidak perlu buka IDE**):
 
-```bash
-git clone https://github.com/faizfznn/hasil-asas-pkwu.git portal-nilai-kelas-12
-cd portal-nilai-kelas-12
-npm install
-```
+   > *"Tolong buatkan folder `portal-nilai-kelas-12` di `Documents`, lalu clone repository `https://github.com/faizfznn/hasil-asas-pkwu.git` ke dalamnya dan jalankan `npm install`."*
 
-> Jika Windows memunculkan jendela login GitHub saat `git clone`, klik **Sign in with your browser** dan masuk menggunakan akun GitHub Ayah yang sudah diundang. Jika muncul pesan `Repository not found`, pastikan undangan *Collaborator* di Langkah 2 sudah diklik **Accept invitation**.
+   *(Jika Windows memunculkan jendela login GitHub saat proses clone, klik **Sign in with your browser** dan masuk menggunakan akun GitHub Ayah yang sudah diundang.)*
 
-6. Buka folder proyek tersebut di Antigravity melalui menu **File → Open Folder**.
+5. Setelah selesai, tambahkan folder `portal-nilai-kelas-12` ke daftar **Projects** di sidebar kiri Antigravity (lewat menu **Workspace** di kiri atas atau ikon folder di sebelah tulisan **Projects**), lalu mulai percakapan baru di project tersebut.
+
+*(Alternatif manual tanpa chat: klik menu titik tiga / panel kanan atas → **Terminal**, lalu jalankan `git clone https://github.com/faizfznn/hasil-asas-pkwu.git portal-nilai-kelas-12`, `cd portal-nilai-kelas-12`, dan `npm install`.)*
+
+> Jika muncul pesan `Repository not found`, pastikan undangan *Collaborator* di Langkah 2 sudah diklik **Accept invitation**.
 
 ---
 
@@ -58,14 +58,14 @@ Pastikan file `.xlsx` hasil ujian memiliki struktur berikut:
 - **Baris 3 (nama kolom):** Harus ada kolom `NISN`, `Nama`, `Kelas`, `Status`, dan `Nilai`.
 - **Baris 4 ke bawah:** Data masing-masing siswa (`Status` berisi `Selesai` atau `Belum`).
 
-### Cara Termudah: Minta Bantuan AI Antigravity
-1. Salin file Excel baru (misal `Hasil-ASAS-PKWU-12.xlsx`) ke dalam folder `portal-nilai-kelas-12`.
-2. Buka panel chat di Antigravity, lalu kirim instruksi seperti ini:
+### Cara Paling Mudah: Lewat Chat Antigravity
+1. Salin file Excel baru (misal `Hasil-ASAS-PKWU-12.xlsx`) ke dalam folder `portal-nilai-kelas-12` (atau klik tombol **`+`** di kotak chat Antigravity untuk melampirkan filenya).
+2. Kirim pesan seperti ini di chat Antigravity:
 
-> *"Tolong update data nilai di proyek ini pakai file `Hasil-ASAS-PKWU-12.xlsx`. Ubah semua keterangan Kelas XI menjadi Kelas XII, pastikan KKM 80, jalankan sync data, lalu cek apakah `npm run typecheck` dan `npm run build` aman."*
+   > *"Tolong update data nilai di proyek ini pakai file `Hasil-ASAS-PKWU-12.xlsx`. Ubah semua keterangan Kelas XI menjadi Kelas XII, pastikan KKM 80, jalankan sync data, lalu cek apakah `npm run typecheck` dan `npm run build` aman."*
 
-### Cara Manual Lewat Terminal
-- Sinkronkan data Excel ke server:
+### Cara Manual (Jika Diperlukan)
+- Buka **Terminal** di pojok kanan atas Antigravity, lalu jalankan:
   ```bash
   npm run sync-data -- Hasil-ASAS-PKWU-12.xlsx
   ```
@@ -76,16 +76,14 @@ Pastikan file `.xlsx` hasil ujian memiliki struktur berikut:
 
 ## 4. Uji Coba di Laptop Sebelum Dibagikan ke Siswa
 
-Jalankan perintah ini di terminal Antigravity:
+Cukup minta langsung di chat Antigravity:
 
-```bash
-npm run dev
-```
+> *"Tolong jalankan `npm run dev` supaya ayah bisa cek hasilnya di browser."*
 
-Klik atau buka link `http://localhost:5173` di browser. Coba masukkan beberapa **NISN** dari file Excel untuk memastikan:
+Atau jalankan `npm run dev` lewat menu **Terminal** di kanan atas, lalu buka alamat yang muncul (biasanya `http://localhost:5173`) di browser. Coba masukkan beberapa **NISN** dari file Excel untuk memastikan:
 - Nama, Kelas, dan Nilai Akhir sesuai dengan Excel.
 - Status **Di Atas KKM** atau **Di Bawah KKM** sudah tepat.
-- Siswa yang berstatus `Belum` menampilkan keterangan **Belum Mengikuti Asesmen** (tidak membocorkan nilai kosong).
+- Siswa yang berstatus `Belum` menampilkan keterangan **Belum Mengikuti Asesmen**.
 
 ---
 
@@ -93,20 +91,15 @@ Klik atau buka link `http://localhost:5173` di browser. Coba masukkan beberapa *
 
 1. **Buat Repository Baru di Akun GitHub Pribadi:**
    - Login ke https://github.com → klik **+** (kanan atas) → **New repository**.
-   - Isi nama repository (contoh: `hasil-asas-pkwu-12`), lalu klik **Create repository**.
+   - Isi nama repository (contoh: `hasil-asas-pkwu-12`), pilih **Private**, lalu klik **Create repository**.
    - Salin URL repository baru tersebut (contoh: `https://github.com/username-ayah/hasil-asas-pkwu-12.git`).
 
-2. **Arahkan Remote ke GitHub Pribadi & Upload (*Push*):**
-   Jalankan di terminal Antigravity (ganti URL dengan URL repo GitHub yang baru dibuat):
+2. **Arahkan ke GitHub Pribadi & Upload (*Push*) Lewat Chat Antigravity:**
+   Kirim pesan ini di chat Antigravity (ganti URL dengan URL repo GitHub yang baru dibuat):
 
-   ```bash
-   git remote set-url origin https://github.com/username-ayah/hasil-asas-pkwu-12.git
-   git add .
-   git commit -m "update portal nilai kelas 12"
-   git push -u origin main
-   ```
+   > *"Tolong ubah remote origin proyek ini ke `https://github.com/username-ayah/hasil-asas-pkwu-12.git`, lalu commit semua perubahan dan push ke branch `main`."*
 
-   *(Jika muncul jendela login GitHub, pilih **Sign in with your browser** dan izinkan akses.)*
+   *(Jika muncul jendela login GitHub di Windows, pilih **Sign in with your browser** dan izinkan akses.)*
 
 3. **Publish Gratis di Vercel:**
    - Buka https://vercel.com/new (login memakai akun GitHub Anda).
@@ -118,7 +111,7 @@ Klik atau buka link `http://localhost:5173` di browser. Coba masukkan beberapa *
 
 ## 6. Contoh Perintah Chat Siap Pakai di Antigravity
 
-Saat mengedit sendiri di kemudian hari, cukup kirim kalimat seperti ini ke chat Antigravity:
+Saat mengedit sendiri di kemudian hari, cukup kirim kalimat seperti ini di chat Antigravity:
 
 - **Update nilai susulan (Excel terbaru):**
   > *"Ini ada file Excel terbaru `Hasil-ASAS-Susulan.xlsx`, tolong sync ulang datanya lalu commit dan push ke GitHub supaya Vercel otomatis update."*
