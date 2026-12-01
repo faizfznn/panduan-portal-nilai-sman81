@@ -46,27 +46,30 @@ Karena repository `hasil-asas-pkwu` bersifat **Private** (untuk menjaga kerahasi
 
 ---
 
-## 3. Tambah Card Ujian Baru & Upload Excel Lewat Panel Admin
+## 3. Taruh File Excel di `excel-input/` & Ubah Jadi Data Web
+
+Di dalam folder proyek sudah tersedia folder **`excel-input/`** khusus untuk menampung file `.xlsx` mentah. File `.xlsx` di folder tersebut **otomatis diabaikan Git (`.gitignore`)** sehingga aman dan tidak ikut ter-upload ke GitHub.
 
 ### Syarat Format Excel
 Pastikan file `.xlsx` hasil ujian memiliki kolom berikut pada baris header:
 `NISN`, `Nama`, `Kelas`, `Status` (`Selesai` / `Belum`), dan `Nilai`.
 
-### Langkah Upload di Panel Admin Lokal
-1. Minta langsung di chat Antigravity:
-   > *"Tolong jalankan `npm run dev` supaya ayah bisa buka Panel Admin."*
+### Cara A — Taruh Excel di `excel-input/` lalu Chat Antigravity (Paling Ringkas)
+1. Salin file `.xlsx` baru (misal `Hasil-ASAS-PKWU-12.xlsx`) ke dalam folder **`excel-input/`**.
+2. Di chat Antigravity, kirim pesan:
+   > *"Tolong ubah file `excel-input/Hasil-ASAS-PKWU-12.xlsx` menjadi card ujian baru untuk Kelas XII PKWU dengan KKM 80, cek build-nya, lalu commit dan push ke `origin/main`."*
+   *(Script konversi Excel → JSON ada di `scripts/sync-excel.mjs` dan dijalankan via `npm run sync-data -- Hasil-ASAS-PKWU-12.xlsx asas-pkwu-12`.)*
+
+### Cara B — Pakai Panel Admin Lokal (`/admin`)
+1. Minta di chat Antigravity: *"Tolong jalankan `npm run dev` supaya ayah bisa buka Panel Admin."*
 2. Buka di browser: `http://localhost:5173/admin`
 3. Login dengan akun admin:
    - **Username:** `admin81`
    - **Password:** `sman81pkwu`
    *(atau sesuai password yang disetel Faiz di `.env` / Vercel)*
-4. Pilih file `.xlsx` hasil ujian → sistem langsung mengecek kolomnya dan menampilkan ringkasan jumlah siswa.
-5. Isi form:
-   - **Judul Pengumuman / Ujian** (misal: `ASAS Semester Ganjil PKWU`)
-   - **Kelas / Tingkat** (misal: `Kelas XII`)
-   - **Mata Pelajaran**, **Semester**, dan **Batas KKM** (misal: `80`)
-6. Klik **Simpan & Buat Card Ujian Baru**.
-   - Untuk nilai susulan pada ujian yang sudah ada, klik **Update Excel** di daftar *Ujian Tersimpan* sebelah kanan lalu upload file Excel terbaru.
+4. Pilih file `.xlsx` dari folder `excel-input/` → sistem mengecek kolomnya dan menampilkan preview data siswa.
+5. Isi **Judul Pengumuman**, **Kelas / Tingkat** (misal `Kelas XII`), **Mata Pelajaran**, **Semester**, dan **Batas KKM** (misal `80`), lalu klik **Simpan & Buat Card Ujian Baru**.
+   - Untuk nilai susulan pada ujian yang sudah ada, klik **Update Excel** di daftar *Ujian Tersimpan* sebelah kanan lalu pilih file Excel terbaru.
 
 > **Penting:** Penyimpanan permanen lewat `/admin` hanya aktif saat dijalankan di laptop (`npm run dev`). Jika membuka `/admin` lewat alamat `.vercel.app`, statusnya adalah *Mode Baca Saja*.
 
