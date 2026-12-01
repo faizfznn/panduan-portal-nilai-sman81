@@ -1,6 +1,8 @@
 # Panduan Portal Pengumuman Nilai Sekolah (SMAN 81 Jakarta)
 
-Panduan langkah demi langkah untuk mengelola dan memperbarui website pengumuman nilai perorangan berbasis **NISN** (https://hasil-asas-pkwu.vercel.app/) langsung dari laptop pribadi menggunakan **Antigravity Chat** (tanpa perlu membuka IDE).
+Panduan langkah demi langkah untuk mengelola portal pengumuman nilai universal SMAN 81 Jakarta (https://hasil-asas-pkwu.vercel.app/) langsung dari laptop pribadi menggunakan **Antigravity Chat** (tanpa perlu membuka IDE).
+
+Website ini sudah mendukung **banyak card ujian sekaligus** (misal Kelas XI, Kelas XII, dan ulangan berikutnya) serta dilengkapi halaman **Panel Admin (`/admin`)** untuk upload file Excel secara langsung saat dijalankan di laptop.
 
 - **Repository Kode Utama:** https://github.com/faizfznn/hasil-asas-pkwu
 - **Website Aktif (Vercel Faiz):** https://hasil-asas-pkwu.vercel.app/
@@ -20,7 +22,7 @@ Instal 3 aplikasi gratis berikut di Windows dan buat 1 akun GitHub:
    *(Cukup pakai tampilan chat utamanya saja, tidak perlu klik `Open IDE` di pojok kanan atas.)*
 4. **Buat Akun GitHub**  
    Daftar gratis di https://github.com/signup.  
-   *(Tidak perlu membuat akun Vercel, karena deploy website sudah otomatis terhubung ke akun GitHub dan Vercel milik Faiz.)*
+   *(Tidak perlu membuat akun Vercel, karena website sudah otomatis terhubung ke GitHub dan Vercel milik Faiz.)*
 
 > **Penting:** Setelah menginstal Node.js dan Git, tutup lalu buka ulang aplikasi **Antigravity** agar mengenali perintah `node`, `npm`, dan `git`.
 
@@ -40,69 +42,51 @@ Karena repository `hasil-asas-pkwu` bersifat **Private** (untuk menjaga kerahasi
 
 4. Setelah selesai, tambahkan folder `portal-nilai` ke daftar **Projects** di sidebar kiri Antigravity (lewat menu **Workspace** di kiri atas atau ikon folder di sebelah **Projects**).
 
-*(Alternatif manual: klik menu kanan atas → **Terminal**, lalu jalankan `git clone https://github.com/faizfznn/hasil-asas-pkwu.git portal-nilai`, `cd portal-nilai`, dan `npm install`.)*
-
 > Jika muncul pesan `Repository not found`, pastikan undangan *Collaborator* di Langkah 2 sudah diklik **Accept invitation**.
 
 ---
 
-## 3. Memasukkan File Excel Baru & Mengubah Info Kelas / KKM
+## 3. Tambah Card Ujian Baru & Upload Excel Lewat Panel Admin
 
 ### Syarat Format Excel
-Pastikan file `.xlsx` hasil ujian memiliki struktur berikut:
-- Sheet bernama `Hasil` (atau diletakkan di sheet pertama).
-- **Baris 1:** Judul ujian.
-- **Baris 2:** Keterangan tanggal/waktu unduh data.
-- **Baris 3 (nama kolom):** Harus ada kolom `NISN`, `Nama`, `Kelas`, `Status`, dan `Nilai`.
-- **Baris 4 ke bawah:** Data masing-masing siswa (`Status` berisi `Selesai` atau `Belum`).
+Pastikan file `.xlsx` hasil ujian memiliki kolom berikut pada baris header:
+`NISN`, `Nama`, `Kelas`, `Status` (`Selesai` / `Belum`), dan `Nilai`.
 
-### Cara Paling Mudah: Lewat Chat Antigravity
-1. Salin file Excel baru (misal `Hasil-ASAS-PKWU-12.xlsx`) ke dalam folder `portal-nilai` (atau klik tombol **`+`** di kotak chat Antigravity untuk melampirkan filenya).
-2. Kirim pesan seperti ini di chat Antigravity:
+### Langkah Upload di Panel Admin Lokal
+1. Minta langsung di chat Antigravity:
+   > *"Tolong jalankan `npm run dev` supaya ayah bisa buka Panel Admin."*
+2. Buka di browser: `http://localhost:5173/admin`
+3. Login dengan akun admin:
+   - **Username:** `admin81`
+   - **Password:** `sman81pkwu`
+   *(atau sesuai password yang disetel Faiz di `.env` / Vercel)*
+4. Pilih file `.xlsx` hasil ujian → sistem langsung mengecek kolomnya dan menampilkan ringkasan jumlah siswa.
+5. Isi form:
+   - **Judul Pengumuman / Ujian** (misal: `ASAS Semester Ganjil PKWU`)
+   - **Kelas / Tingkat** (misal: `Kelas XII`)
+   - **Mata Pelajaran**, **Semester**, dan **Batas KKM** (misal: `80`)
+6. Klik **Simpan & Buat Card Ujian Baru**.
+   - Untuk nilai susulan pada ujian yang sudah ada, klik **Update Excel** di daftar *Ujian Tersimpan* sebelah kanan lalu upload file Excel terbaru.
 
-   > *"Tolong update data nilai di proyek ini pakai file `Hasil-ASAS-PKWU-12.xlsx`. Ubah semua keterangan Kelas XI menjadi Kelas XII, pastikan KKM 80, jalankan sync data, lalu cek apakah `npm run typecheck` dan `npm run build` aman."*
-
-### Cara Manual (Jika Diperlukan)
-- Buka **Terminal** di pojok kanan atas Antigravity, lalu jalankan:
-  ```bash
-  npm run sync-data -- Hasil-ASAS-PKWU-12.xlsx
-  ```
-- Jika KKM berubah (misal dari `80` ke `75`), ubah di `shared/schemas.ts` (`KKM_STANDAR`) dan `scripts/sync-excel.mjs` (`const KKM`), lalu jalankan ulang `npm run sync-data -- Hasil-ASAS-PKWU-12.xlsx`.
-- Jika judul kelas berubah (`Kelas XI` → `Kelas XII`), ubah teksnya di `index.html`, `src/App.tsx`, dan `src/components/ResultCard.tsx`.
-
----
-
-## 4. Uji Coba di Laptop Sebelum Tayang
-
-Minta langsung di chat Antigravity:
-
-> *"Tolong jalankan `npm run dev` supaya ayah bisa cek hasilnya di browser."*
-
-Buka alamat yang muncul (biasanya `http://localhost:5173`) di browser. Coba masukkan beberapa **NISN** dari file Excel untuk memastikan:
-- Nama, Kelas, dan Nilai Akhir sesuai dengan Excel.
-- Status **Di Atas KKM** atau **Di Bawah KKM** sudah tepat.
-- Siswa berstatus `Belum` menampilkan **Belum Mengikuti Asesmen**.
+> **Penting:** Penyimpanan permanen lewat `/admin` hanya aktif saat dijalankan di laptop (`npm run dev`). Jika membuka `/admin` lewat alamat `.vercel.app`, statusnya adalah *Mode Baca Saja*.
 
 ---
 
-## 5. Simpan & Update Langsung ke GitHub + Vercel Faiz
+## 4. Uji Coba & Publish ke Website Resmi (`origin/main`)
 
-Setiap kali perubahan sudah siap ditayangkan, cukup kirim pesan ini di chat Antigravity:
+1. Buka `http://localhost:5173` di browser → pilih card ujian yang baru dibuat → coba masukkan salah satu **NISN** untuk memastikan Nama, Kelas, Nilai Akhir, dan Status sudah tepat.
+2. Jika sudah oke, kirim pesan ini di chat Antigravity:
 
-> *"Tolong commit semua perubahan di proyek ini dengan pesan 'update data nilai' lalu push ke `origin/main`."*
+   > *"Tolong cek `npm run typecheck` dan `npm run build`, lalu commit semua perubahan dengan pesan 'tambah data ujian baru' dan push ke `origin/main`."*
 
-*(Jika pertama kali push muncul jendela login GitHub di Windows, klik **Sign in with your browser**.)*
+   *(Jika pertama kali push muncul jendela login GitHub di Windows, klik **Sign in with your browser**.)*
 
-Begitu berhasil di-push ke repository GitHub Faiz, **Vercel milik Faiz akan otomatis membangun ulang dan memperbarui website `https://hasil-asas-pkwu.vercel.app/` dalam ~1 menit**.
-
-> **Catatan untuk Kelas XII / Ulangan Lain dengan Link Terpisah:**  
-> Jika besok ingin link website **terpisah** (supaya link Kelas XI tidak tertimpa), cukup beri tahu Faiz agar dibuatkan repository baru di GitHub & Vercel Faiz lalu Ayah di-invite sebagai Collaborator seperti Tahap 2.
+3. Dalam ~1 menit, Vercel otomatis memperbarui website **https://hasil-asas-pkwu.vercel.app/** dan siswa bisa langsung memilih card ujian masing-masing!
 
 ---
 
-## 6. Contoh Perintah Chat Siap Pakai di Antigravity
+## 5. Cara Alternatif Jika Tidak Ingin Membuka `/admin`
 
-- **Update nilai susulan (Excel terbaru):**
-  > *"Ini ada file Excel terbaru `Hasil-ASAS-Susulan.xlsx`, tolong sync ulang datanya, cek build, lalu commit dan push ke `origin/main`."*
-- **Ubah judul ujian atau KKM:**
-  > *"Ubah judul ujian jadi ASAS Ganjil PKWU Kelas XII dengan KKM 78, pakai file `Hasil-ASAS-PKWU-12.xlsx`, cek build-nya, lalu push ke `origin/main`."*
+Ayah juga bisa langsung kirim file Excel ke kotak chat Antigravity lewat tombol **`+`** lalu tulis:
+
+> *"Tolong tambahkan data dari file Excel ini sebagai card ujian baru untuk Kelas XII PKWU dengan KKM 80, cek build-nya, lalu commit dan push ke `origin/main`."*
