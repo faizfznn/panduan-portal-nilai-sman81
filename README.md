@@ -26,13 +26,15 @@ Sebelum mengambil kode proyek, instal 3 aplikasi gratis berikut di Windows dan s
 
 ---
 
-## 2. Mengambil Kode dari Repository Faiz (*Clone*)
+## 2. Minta Akses & Ambil Kode dari Repository Faiz (*Clone*)
 
-Setiap kali ingin membuat portal untuk ulangan atau kelas baru (misalnya **Kelas XII**):
+Karena repository kode `hasil-asas-pkwu` bersifat **Private** (untuk menjaga kerahasiaan data nilai siswa), lakukan langkah akses berikut sebelum menjalankan `git clone`:
 
-1. Buka aplikasi **Antigravity**.
-2. Buka terminal di Antigravity (menu **Terminal → New Terminal**).
-3. Jalankan perintah berikut (ganti `portal-nilai-kelas-12` sesuai nama folder yang diinginkan):
+1. **Kirim username GitHub Ayah ke Faiz** lewat WhatsApp agar Faiz bisa mengundang Ayah sebagai *Collaborator*.
+2. Setelah Faiz mengirim undangan, buka email atau https://github.com/notifications lalu klik **Accept invitation**.
+3. Setelah undangan diterima, buka aplikasi **Antigravity**.
+4. Buka terminal di Antigravity (menu **Terminal → New Terminal**).
+5. Jalankan perintah berikut (ganti `portal-nilai-kelas-12` sesuai nama folder yang diinginkan):
 
 ```bash
 git clone https://github.com/faizfznn/hasil-asas-pkwu.git portal-nilai-kelas-12
@@ -40,7 +42,9 @@ cd portal-nilai-kelas-12
 npm install
 ```
 
-4. Buka folder proyek tersebut di Antigravity melalui menu **File → Open Folder**.
+> Jika Windows memunculkan jendela login GitHub saat `git clone`, klik **Sign in with your browser** dan masuk menggunakan akun GitHub Ayah yang sudah diundang. Jika muncul pesan `Repository not found`, pastikan undangan *Collaborator* di Langkah 2 sudah diklik **Accept invitation**.
+
+6. Buka folder proyek tersebut di Antigravity melalui menu **File → Open Folder**.
 
 ---
 
